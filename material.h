@@ -151,6 +151,8 @@ namespace vb01{
 			void setTexUniform(std::string, Texture*, bool);
 			Uniform* getUniform(std::string);
 			std::vector<Uniform*> getUniformsByType(Uniform::Type);
+			void setAllTransparent(float transparentValue, bool transparent);
+			void setSpecificTransparent(std::string name, float transparentValue, bool transparent);
 			inline Uniform* getUniform(int i){return uniforms[i];}
 			inline void addIntUniform(std::string name, int value){uniforms.push_back(new IntUniform(name, value));}
 			inline void addBoolUniform(std::string name, bool value){uniforms.push_back(new BoolUniform(name, value));}
@@ -161,7 +163,7 @@ namespace vb01{
 			inline void addTexUniform(std::string name, Texture *value, bool animatable){uniforms.push_back(new TextureUniform(name, value, animatable));}
 			inline Shader* getShader(){return shader;}
 			inline bool isTransparent(){return transparent;}
-			inline void setTransparent(bool t){this->transparent = t;}
+			inline void setTransparent(bool t){this->transparent = t;} 
 		private:
 			std::vector<Uniform*> uniforms;
 			Shader *shader = nullptr;

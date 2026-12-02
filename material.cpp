@@ -132,4 +132,38 @@ namespace vb01{
 
 			return uniforms;
 	}
+
+	/// @brief Makes all Vector4Uniforms in the material transparent or opaque
+	/// @param transparentValue set to 1 for opaque and the closer a number gets to 0 the more transparent it will be
+	/// @param transparent Whether the material is now considered transparent 
+	void Material::setAllTransparent(float transparentValue, bool transparent)
+	{	
+		// For all vector 4's go through and make the w value 0.25 
+		for(Uniform *uni : uniforms)
+		{
+			//Type check the uniform
+			if(Vector4Uniform* v4u = dynamic_cast<Vector4Uniform*>(uni))
+			{
+				v4u->animateComponent4(transparentValue);
+			}
+			// if(dynamic_cast<Vector4Uniform*>(u) != nullptr)
+		}
+
+		setTransparent(transparent);
+	}
+
+	/// @brief Sets the Vector4Uniform of the passed name to be transparent or opaque
+	/// @param name Name of the Vector4Uniform
+	/// @param transparentValue set to 1 for opaque and the closer a number gets to 0 the more transparent it will be
+	/// @param transparent  Whether the entire material is now considered transparent 
+	void Material::setSpecificTransparent(std::string name, float transparentValue, bool transparent)
+	{
+		if(Vector4Uniform *uni = (Vector4Uniform*)getUniform(name))
+		{
+			uni->animateComponent4(transparentValue);
+			setTransparent(transparent);
+		}
+		// Output error message
+		std:cerr << "\033[33mWarning:\033[0m Attempted to set transparency on non-Vector4 uniform. Attempt ignored.\n";
+	}
 }
