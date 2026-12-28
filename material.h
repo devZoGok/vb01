@@ -8,6 +8,7 @@
 
 #include <vector>
 #include <map>
+#include <memory>
 
 namespace vb01{
 		class Texture;
@@ -141,6 +142,8 @@ namespace vb01{
 
 			Material(std::string, bool = false);
 			~Material();
+			Material(const Material &obj);
+			Material &operator=(const Material &obj);
 			void update();
 			void setIntUniform(std::string, int);
 			void setBoolUniform(std::string, bool);
@@ -151,6 +154,8 @@ namespace vb01{
 			void setTexUniform(std::string, Texture*, bool);
 			Uniform* getUniform(std::string);
 			std::vector<Uniform*> getUniformsByType(Uniform::Type);
+			void setAllTransparent(float transparentValue, bool transparent);
+			void setSpecificTransparent(std::string name, float transparentValue, bool transparent);
 			inline Uniform* getUniform(int i){return uniforms[i];}
 			inline void addIntUniform(std::string name, int value){uniforms.push_back(new IntUniform(name, value));}
 			inline void addBoolUniform(std::string name, bool value){uniforms.push_back(new BoolUniform(name, value));}
@@ -159,12 +164,14 @@ namespace vb01{
 			inline void addVec3Uniform(std::string name, Vector3 value){uniforms.push_back(new Vector3Uniform(name, value));}
 			inline void addVec4Uniform(std::string name, Vector4 value){uniforms.push_back(new Vector4Uniform(name, value));}
 			inline void addTexUniform(std::string name, Texture *value, bool animatable){uniforms.push_back(new TextureUniform(name, value, animatable));}
-			inline Shader* getShader(){return shader;}
+			inline Shader* getShader(){return shader.get();}
 			inline bool isTransparent(){return transparent;}
-			inline void setTransparent(bool t){this->transparent = t;}
+			inline void setTransparent(bool t){this->transparent = t;} 
+			friend void swapMaterial(Material &obj1, Material &obj2);
+			static Uniform* cloneUniform(const Material::Uniform* uniform);
 		private:
 			std::vector<Uniform*> uniforms;
-			Shader *shader = nullptr;
+			std::shared_ptr<Shader> shader = nullptr;
 			bool transparent = false;
 	};
 }

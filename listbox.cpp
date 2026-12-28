@@ -179,6 +179,7 @@ namespace vb01Gui{
 		selectedOption = option;
 	}
 
+	/// @brief Handles scrolling up one line
 	void Listbox::scrollUp(){
 		if(scrollOffset > 0){
 			scrollOffset--;
@@ -195,7 +196,8 @@ namespace vb01Gui{
 			}
 		}
 	}
-
+	
+	/// @brief Handles scrolling down one line
 	void Listbox::scrollDown(){
 		if (scrollOffset < lines.size() - maxDisplay){
 			scrollOffset++;

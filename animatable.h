@@ -18,6 +18,7 @@ namespace vb01{
 				};
 
 			Animatable(Type, std::string = "");
+			virtual ~Animatable() = default;
 			virtual void animate(float, KeyframeChannel){}
 			inline std::string getName(){return name;}
 			inline Type getType(){return type;}
