@@ -7,11 +7,33 @@ using namespace glm;
 
 namespace vb01{
 	Material::Material(string shaderName, bool geometryShader){
-		shader = new Shader(shaderName);
+		shader = std::make_shared<Shader>(shaderName, geometryShader);
 	}
 
 	Material::~Material(){
-		delete shader;
+		for(Uniform *uni : uniforms)
+			delete uni;
+		
+		uniforms.clear();
+	}
+
+	Material::Material(const Material &obj){
+		shader = obj.shader;
+		transparent = obj.transparent;
+		
+		// Copy each of the uniforms individualy
+		for(Uniform *uni : obj.uniforms)
+			uniforms.push_back(cloneUniform(uni));
+	}
+
+	Material &Material::operator=(const Material &obj)
+	{
+		if(this != &obj)
+		{
+			Material temp(obj);
+			swapMaterial(*this, temp);
+		}
+		return *this;
 	}
 
 	Material::Uniform* Material::getUniform(string name){
@@ -133,6 +155,52 @@ namespace vb01{
 			return uniforms;
 	}
 
+	/// @brief Helper function to uniforms so the clones can be used in a copy of the material
+	/// @param uniform The uniform being cloned
+	/// @return 
+	Material::Uniform* Material::cloneUniform(const Material::Uniform* uniform)
+	{
+		switch(uniform->type)
+		{
+			case Material::Uniform::INT:
+			{
+				const Material::IntUniform* uni = static_cast<const Material::IntUniform*>(uniform);
+				return new Material::IntUniform(uni->name, uni->value);
+			}
+			case Material::Uniform::BOOL:
+			{
+				const Material::BoolUniform* uni = static_cast<const Material::BoolUniform*>(uniform);
+				return new Material::BoolUniform(uni->name, uni->value);
+			}
+			case Material::Uniform::FLOAT:
+			{
+				const Material::FloatUniform* uni = static_cast<const Material::FloatUniform*>(uniform);
+				return new Material::FloatUniform(uni->name, uni->value);
+			}
+			case Material::Uniform::TEXTURE:
+			{
+				const Material::TextureUniform* uni = static_cast<const Material::TextureUniform*>(uniform);
+				return new Material::TextureUniform(uni->name, uni->value, uni->animatable);
+			}
+			case Material::Uniform::VECTOR_2:
+			{
+				const Material::Vector2Uniform* uni = static_cast<const Material::Vector2Uniform*>(uniform);
+				return new Material::Vector2Uniform(uni->name, uni->value);
+			}
+			case Material::Uniform::VECTOR_3:
+			{
+				const Material::Vector3Uniform* uni = static_cast<const Material::Vector3Uniform*>(uniform);
+				return new Material::Vector3Uniform(uni->name, uni->value);
+			}
+			case Material::Uniform::VECTOR_4:
+			{
+				const Material::Vector4Uniform* uni = static_cast<const Material::Vector4Uniform*>(uniform);
+				return new Material::Vector4Uniform(uni->name, uni->value);
+			}
+		}
+		return nullptr;
+	}
+
 	/// @brief Makes all Vector4Uniforms in the material transparent or opaque
 	/// @param transparentValue set to 1 for opaque and the closer a number gets to 0 the more transparent it will be
 	/// @param transparent Whether the material is now considered transparent 
@@ -146,7 +214,6 @@ namespace vb01{
 			{
 				v4u->animateComponent4(transparentValue);
 			}
-			// if(dynamic_cast<Vector4Uniform*>(u) != nullptr)
 		}
 
 		setTransparent(transparent);
@@ -162,8 +229,19 @@ namespace vb01{
 		{
 			uni->animateComponent4(transparentValue);
 			setTransparent(transparent);
+			return;
 		}
-		// Output error message
+		// Output error message if there is no uniform of the passed name
 		std:cerr << "\033[33mWarning:\033[0m Attempted to set transparency on non-Vector4 uniform. Attempt ignored.\n";
+	}
+
+	/// @brief Swaps the members of the two Material objects 
+	/// @param obj1 
+	/// @param obj2 
+	void swapMaterial(Material& obj1, Material& obj2)
+	{
+		std::swap(obj1.shader, obj2.shader);
+		std::swap(obj1.transparent, obj2.transparent);
+		obj1.uniforms.swap(obj2.uniforms);
 	}
 }
