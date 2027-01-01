@@ -4,6 +4,7 @@
 #include "util.h"
 #include "text.h"
 #include "button.h"
+#include "guiElement.h"
 
 namespace vb01{
 	class Node;
@@ -13,11 +14,11 @@ namespace vb01{
 namespace vb01Gui{
 	class Slider;
 
-	class Textbox{
+	class Textbox : public GuiElement{
 		public: 
 			Textbox(vb01::Vector3, vb01::Vector2, std::string, std::wstring = L"");
 			~Textbox();
-			void update();
+			void update() override;
 			void enable();
 			void disable();
 			void type(vb01::u32, bool = false);
@@ -43,8 +44,8 @@ namespace vb01Gui{
 
 			float cursorZCoord;
 			const int cursorWidth = 5;
-			vb01::Vector3 pos;
-			vb01::Vector2 size;
+			// vb01::Vector3 pos;
+			// vb01::Vector2 size;
 			std::wstring entry = L"";
 			std::string fontPath = "";
 			bool enabled = false, canShowCursor = false, capitalLeters = false, deleteCharacters = false;

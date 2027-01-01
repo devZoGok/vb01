@@ -15,7 +15,7 @@ namespace vb01Gui{
 		setColor(Vector4(col, col, col, 1));
     }
 
-    Checkbox::Checkbox(Vector3 p, string fontPath) : pos(p){
+    Checkbox::Checkbox(Vector3 p, string fontPath) : GuiElement(p, Vector2(0,0), GuiElementType::CHECKBOX){
         checkboxButton = new CheckboxButton(this, pos, Vector2(length,length), "CheckboxButton", false);
 
 				/*

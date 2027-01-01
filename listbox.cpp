@@ -33,9 +33,7 @@ namespace vb01Gui{
 
 	void Listbox::ScrollingButton::onClick(){}
 
-	Listbox::Listbox(Vector3 p, Vector2 s, std::vector<string> &lines, int md, string fp, bool cl) : 
-		pos(p),
-		size(s),
+	Listbox::Listbox(Vector3 p, Vector2 s, std::vector<string> &lines, int md, string fp, bool cl) : GuiElement(p, s, GuiElementType::LISTBOX),
 		maxDisplay(md),
 		fontPath(fp),
 		closeable(cl),

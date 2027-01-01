@@ -2,6 +2,7 @@
 #define CHECKBOX_H
 
 #include "button.h"
+#include "guiElement.h"
 
 namespace vb01{
 		class Quad;
@@ -10,11 +11,11 @@ namespace vb01{
 }
 
 namespace vb01Gui{
-    class Checkbox {
+    class Checkbox : public GuiElement {
     public:
         Checkbox(vb01::Vector3, std::string);
         ~Checkbox();
-        void update(){}
+        // void update(){}
         virtual void check();
         virtual bool isChecked(){return checked;}
     private:
@@ -28,7 +29,7 @@ namespace vb01Gui{
 
         const int length = 15;
         bool checked = false;
-		vb01::Vector3 pos;
+		// vb01::Vector3 pos;
         CheckboxButton *checkboxButton;
 		vb01::Node *checkNode = nullptr;
     public:

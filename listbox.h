@@ -5,6 +5,7 @@
 
 #include "button.h"
 #include "vector.h"
+#include "guiElement.h"
 
 namespace vb01{
 	class Node;
@@ -13,7 +14,7 @@ namespace vb01{
 }
 
 namespace vb01Gui{
-	class Listbox{
+	class Listbox : public GuiElement{
 		public: 
 			class ListboxButton : public Button{
 				public:
@@ -25,7 +26,7 @@ namespace vb01Gui{
 
 			Listbox(vb01::Vector3, vb01::Vector2, std::vector<std::string>&, int, std::string, bool = true);
 			~Listbox();
-			void update();
+			void update() override;
 			void openUp();
 			void close();
 			void scrollUp();
@@ -48,8 +49,8 @@ namespace vb01Gui{
 			inline int getMaxDisplay(){return maxDisplay;}
 			inline int getNumLines(){return lines.size();}
 			std::vector<std::wstring> getContents();
-			inline vb01::Vector3 getPos(){return pos;} 
-			inline vb01::Vector2 getSize(){return size;} 
+			// inline vb01::Vector3 getPos(){return pos;} 
+			// inline vb01::Vector2 getSize(){return size;} 
 		private: 
 			class ScrollingButton : public Button{
 				public:
@@ -64,8 +65,9 @@ namespace vb01Gui{
 			int maxDisplay, scrollOffset = 0;
 			bool open = false, closeable = false;
 			std::string fontPath, name;
-			vb01::Vector3 pos, textOffset;
-			vb01::Vector2 size;
+			// vb01::Vector3 pos, textOffset;
+			// vb01::Vector2 size;
+			vb01::Vector3 textOffset;
 			ListboxButton *listboxButton;
 			ScrollingButton *scrollingButton;
 			vb01::Node *selRectNode, *guiNode;

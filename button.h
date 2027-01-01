@@ -5,6 +5,7 @@
 #include <string>
 
 #include "vector.h"
+#include "guiElement.h"
 
 class GLFWwindow;
 
@@ -16,11 +17,11 @@ namespace vb01{
 }
 
 namespace vb01Gui{
-	class Button{
+	class Button : public GuiElement{
 		public:
 			Button(vb01::Vector3, vb01::Vector2, std::string, std::string, int = -1, bool = true, std::string = "");
 			virtual ~Button();
-			virtual void update();
+			virtual void update() override;
 			virtual void onMouseOver();
 			virtual void onMouseOff();
 			virtual void onClick(){}
@@ -29,8 +30,8 @@ namespace vb01Gui{
 			void setColor(vb01::Vector4);
 			void setImage(std::string);
 			inline vb01::Node* getRectNode(){return rectNode;}
-			inline vb01::Vector3 getPos(){return pos;}
-			inline vb01::Vector2 getSize(){return size;}
+			// inline vb01::Vector3 getPos(){return pos;}
+			// inline vb01::Vector2 getSize(){return size;}
 			inline std::string getName(){return name;}
 			inline void setActive(bool active){this->active = active;}
 			inline bool isSeparate(){return separate;}
@@ -43,8 +44,9 @@ namespace vb01Gui{
 			bool separate, active = true, mouseOver = false;
 			vb01::Quad *rect;
 			vb01::Node *rectNode, *textNode = nullptr, *guiNode;
-			vb01::Vector3 pos, textOffset;
-			vb01::Vector2 size;
+			// vb01::Vector3 pos, textOffset;
+			// vb01::Vector2 size;
+			vb01::Vector3 textOffset;
 			vb01::Text *text = nullptr;
 			std::string name, imagePath, texUni = "texturingEnabled", diffColUni = "diffuseColor";
 			std::vector<vb01::Texture*> textures;

@@ -15,9 +15,7 @@ using namespace std;
 using namespace vb01;
 
 namespace vb01Gui{
-	Button::Button(Vector3 p, Vector2 s, string n, string fontPath, int t, bool sep, string ip) : 
-		pos(p), 
-		size(s), 
+	Button::Button(Vector3 p, Vector2 s, string n, string fontPath, int t, bool sep, string ip) : GuiElement(p, s, GuiElementType::BUTTON),
 		name(n), 
 		trigger(t), 
 		separate(sep), 

@@ -24,7 +24,10 @@ namespace vb01Gui{
 			textbox->disable();
 	}
 
-	Textbox::Textbox(Vector3 p, Vector2 s, string fp, wstring entry) : pos(p), size(s), fontPath(fp), cursorZCoord(.01){
+	Textbox::Textbox(Vector3 p, Vector2 s, string fp, wstring entry) : GuiElement(p, s, GuiElementType::TEXTBOX),
+	  fontPath(fp),
+	  cursorZCoord(.01)
+	{
 		textboxButton = new TextboxButton(this, pos, size, "TextboxButton");
 		string libPath = Root::getSingleton()->getLibPath();
 
